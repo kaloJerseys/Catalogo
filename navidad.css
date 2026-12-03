@@ -1,0 +1,54 @@
+:root{--kalo-navidad:1}
+.kalo-navidad{--navidad-green:#204d3d;--navidad-gold:#c6984f;--navidad-red:#a62f3e}
+.kalo-navidad>.announcement{display:none}
+.kalo-navidad .navidad-strip{display:flex;align-items:center;justify-content:center;gap:20px;padding:9px 14px;background:var(--navidad-green);color:#fff5df;font-size:11px;font-weight:600;letter-spacing:1px;text-align:center}
+.kalo-navidad .navidad-strip>span[aria-hidden]{color:#e3c48d;font-size:17px}
+.kalo-navidad .hero-art{background:radial-gradient(ellipse at 76% 8%,#f6e8cf 0%,transparent 50%),linear-gradient(140deg,#f2e0d4,#fbf4e8 52%,#dce9df);min-height:480px;border:1px solid #d9c39d}
+.kalo-navidad .hero-art .pitch-lines{border-color:#c6984f55}
+.kalo-navidad .hero-art .pitch-lines:before{border-color:#c6984f44}
+.kalo-navidad .hero-art .pitch-lines:after{background:#c6984f33}
+.kalo-navidad .navidad-guirnalda{position:absolute;top:-3px;right:0;width:68%;max-width:390px;pointer-events:none}
+.kalo-navidad .navidad-guirnalda svg{display:block;width:100%;height:auto}
+.kalo-navidad .hero-art .art-label{display:block;top:38px;left:26px;color:var(--navidad-green);font-size:31px;line-height:1.05;letter-spacing:0;z-index:2}
+.kalo-navidad .art-label small{display:block;margin-bottom:10px;font:700 9px/1.4 var(--body);letter-spacing:2px;color:#865b2e}
+.kalo-navidad .hero-shirt{width:48%;background:#fffcf5;box-shadow:0 16px 26px #204d3d25}
+.kalo-navidad .hero-shirt-one{top:145px;left:5%;transform:rotate(-8deg)}
+.kalo-navidad .hero-shirt-two{top:115px;right:3%;transform:rotate(8deg)}
+.kalo-navidad .hero-shirt img{height:230px;object-fit:cover}
+.kalo-navidad .hero-shirt span{color:var(--navidad-green)}
+.kalo-navidad .hero-shirt-two span{text-align:right}
+.kalo-navidad .passion-stamp{display:flex;background:var(--navidad-red);border-color:#e3c48d;outline-color:#e3c48d;right:20px;bottom:40px;width:87px;height:87px;font-size:24px}
+.kalo-navidad .passion-stamp small{font-size:10px;letter-spacing:1px}
+.kalo-navidad .art-bottom{display:flex;color:var(--navidad-green);font-size:9px;letter-spacing:2px;bottom:18px}
+.kalo-navidad #catalogo .section-heading .eyebrow{color:var(--navidad-green)}
+.kalo-navidad .navidad-regalos{grid-column:1/-1;align-self:end;display:flex;justify-content:center;gap:14px;position:relative;color:#ffedc7;border-top:1px solid #ffffff38;padding-top:15px;font-size:12px;letter-spacing:.5px}
+.kalo-navidad .navidad-regalos>span{color:#e3c48d}
+.kalo-navidad .navidad-footer{flex:1 0 100%;display:flex;justify-content:center;align-items:center;gap:16px;color:var(--navidad-green);font-size:11px;letter-spacing:1px;padding-top:15px}
+.kalo-navidad .navidad-footer>span[aria-hidden]{color:#9a722f}
+.kalo-navidad .hero{position:relative}
+.kalo-navidad .navidad-arbol{position:absolute;left:calc(50% - 143px);top:152px;width:150px;pointer-events:none;user-select:none}
+.kalo-navidad .navidad-arbol svg{display:block;width:100%;height:auto}
+@media(max-width:1199px){
+  .kalo-navidad .navidad-arbol{position:static;width:110px;margin:12px 22px 0 auto}
+}
+@media(max-width:950px) and (min-width:701px){
+  .kalo-navidad .hero-art .art-label{font-size:25px}
+  .kalo-navidad .hero-shirt img{height:175px}
+  .kalo-navidad .hero-art{min-height:435px}
+}
+@media(max-width:700px){
+  .kalo-navidad .navidad-arbol{width:95px;margin:16px auto -6px}
+  .kalo-navidad .hero{grid-template-columns:minmax(0,1fr);gap:22px}
+  .kalo-navidad .hero-art{height:390px;min-height:0}
+  .kalo-navidad .hero-art .art-label{top:28px;left:20px;font-size:28px}
+  .kalo-navidad .hero-shirt{width:45%;padding:6px 6px 0}
+  .kalo-navidad .hero-shirt-one{top:148px;left:6%;transform:rotate(-8deg)}
+  .kalo-navidad .hero-shirt-two{top:124px;right:5%;transform:rotate(8deg)}
+  .kalo-navidad .hero-shirt img{height:150px}
+  .kalo-navidad .hero-shirt span{font-size:8px;padding:9px 2px;letter-spacing:.5px}
+  .kalo-navidad .passion-stamp{width:65px;height:65px;right:12px;bottom:28px;font-size:20px}
+  .kalo-navidad .passion-stamp small{font-size:8px}
+  .kalo-navidad .art-bottom{left:19px;bottom:14px;font-size:8px;letter-spacing:1px}
+  .kalo-navidad .navidad-regalos{font-size:10px;gap:8px;margin-top:8px}
+  .kalo-navidad .navidad-footer{padding:8px 0;font-size:10px}
+}

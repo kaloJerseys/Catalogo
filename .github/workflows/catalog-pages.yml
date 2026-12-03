@@ -76,7 +76,7 @@ jobs:
           const root=path.resolve(process.env.KALO_BUILD_DIR||path.join(__dirname,'../..')),core=require(path.join(root,'catalog-core.js')),data={window:{}};
           for(const f of ['data/prices.js','data/patch-rules.js','data/catalog.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),data);
           const prices=data.window.KALO_PRICES;
-          function engine(theme=true){const c={KaloCore:core};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'cupones.js'),'utf8'),c);if(theme)vm.runInContext(fs.readFileSync(path.join(root,'fiestas-patrias.js'),'utf8'),c);return c.KaloCoupons;}
+          function engine(theme=true){const c={KaloCore:core};vm.createContext(c);vm.runInContext(fs.readFileSync(path.join(root,'cupones.js'),'utf8'),c);if(theme)for(const file of ['fiestas-patrias.js','navidad.js']){if(fs.existsSync(path.join(root,file)))vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),c);}return c.KaloCoupons;}
           let coupons=engine();
           const panama={id:'1',name:'Panamá',team:'Panamá',sport:'Fútbol',category:'Camisetas',audience:'Adulto',version:'Estándar',season:'2026',detail:'Local',original:'Panama Soccer Jersey',teamStatus:'confirmed'};
           const madrid={...panama,id:'2',name:'Real Madrid',team:'Real Madrid',original:'Real Madrid soccer jersey',season:'2026/27',seasonStatus:'confirmed'};
@@ -126,7 +126,7 @@ jobs:
           assert.equal(sizes.guideId({audience:'Infantil',category:'Chaquetas'}),'kidsCoat');
           assert.equal(sizes.guideId({audience:'Adulto',category:'Chaquetas'}),'coat');
           const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert(!html.includes('PTYOFF'));assert(!html.includes('5DOFF'));assert(fs.readFileSync(path.join(root,'cupones.js'),'utf8').includes('PTYOFF'));
-          for(const f of ['cupones.css','fiestas-patrias.css']){const css=fs.readFileSync(path.join(root,f),'utf8');assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length);}
+          for(const f of ['cupones.css',...['fiestas-patrias.css','navidad.css'].filter(file=>fs.existsSync(path.join(root,file)))]){const css=fs.readFileSync(path.join(root,f),'utf8');assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length);}
           console.log(`OK: ${realPanama.length} prendas elegibles reales de Panamá; 36 combinaciones de versión/público/temporada; ejemplo $124.50; parches excluidos; cantidades; fijo por pedido y límite cero; sin acumulación; restauración; precios pendientes; WhatsApp; motor permanente sin tema.`);
 
           const trainingSet=actual.find(p=>p.id==='258577640'),normalSet=actual.find(p=>p.id==='258578108');
