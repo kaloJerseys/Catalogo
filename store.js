@@ -162,8 +162,9 @@
   $('#bag-dialog').addEventListener('click',e=>{const remove=e.target.closest('[data-remove]');const quantity=e.target.closest('[data-quantity]');if(remove){bag.splice(Number(remove.dataset.remove),1);persistBag();renderBag();}if(quantity){const i=Number(quantity.dataset.quantity);bag[i].quantity+=Number(quantity.dataset.delta);if(bag[i].quantity<=0)bag.splice(i,1);persistBag();renderBag();}if(e.target.closest('[data-continue]'))$('#bag-dialog').close();});
   $('#bag-dialog').addEventListener('change',e=>{const select=e.target.closest('[data-bag-size]');if(!select)return;const i=Number(select.dataset.bagSize),line=bag[i];if(!line)return;const sizes=[...new Set([...window.KaloSizes.sizesFor(byId.get(line.id)),line.size])];try{bag=core.changeLineSize(bag,i,select.value,sizes);persistBag();renderBag();toast('Talla actualizada en tu pedido.');}catch(error){select.value=line.size;toast(error.message);}});
   // Referencias reales para la composición de portada; se mantienen dentro del catálogo.
-  const first=products.find(p=>p.team==='FC Barcelona'&&p.category==='Camisetas'&&p.audience==='Adulto'&&p.detail.includes('Local'))||products[0];
-  const second=products.find(p=>p.team==='Brasil'&&p.version==='Retro'&&p.category==='Camisetas'&&p.audience==='Adulto')||products[1];
+  const featuredShirts=featuredIds.map(id=>byId.get(String(id))).filter(p=>p?.category==='Camisetas');
+  const first=featuredShirts[0]||products.find(p=>p.category==='Camisetas')||products[0];
+  const second=featuredShirts.find(p=>p.id!==first.id)||products.find(p=>p.category==='Camisetas'&&p.id!==first.id)||first;
   $('#hero-one').src=first.image;$('#hero-one').alt=first.name+' · '+first.detail;$('#hero-one').referrerPolicy='no-referrer';
   $('#hero-two').src=second.image;$('#hero-two').alt=second.name+' · '+second.detail;$('#hero-two').referrerPolicy='no-referrer';
   wireImageErrors($('.hero-art'));persistBag();render();
