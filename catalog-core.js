@@ -107,6 +107,7 @@
     {key:'mlb_button_jersey',section:'garments',sport:'Otras prendas',label:'Camiseta estilo MLB con botones'},
     {key:'long_sleeve_jersey',section:'garments',sport:'Otras prendas',label:'Camiseta de manga larga'},
     {key:'jacket',section:'garments',sport:'Otras prendas',label:'Abrigo'},
+    {key:'motorsport_jacket',section:'garments',sport:'Otras prendas',label:'Abrigo de MotorSport'},
     {key:'windbreaker',section:'garments',sport:'Otras prendas',label:'Cortavientos'},
     {key:'reversible_windbreaker',section:'garments',sport:'Otras prendas',label:'Rompevientos reversible'},
     {key:'cotton_hoodie',section:'garments',sport:'Otras prendas',label:'Sudadera de algodón con capucha'},
@@ -184,6 +185,7 @@
     if(a.garment&&Object.hasOwn(prices.garments||{},a.garment))return {section:'garments',key:a.garment};
     if(a.polo)return {section:'garments',key:effectiveVersion(p)==='Retro'?'polo_retro':'polo_regular'};
     if(a.jacketSet)return {section:'garments',key:'jacket_pants_set'};
+    if(a.jacket&&motorsportDiscipline({...p,sport:a.sport})!==null)return {section:'garments',key:'motorsport_jacket'};
     if(a.jacket&&/\breversible\b|\bdouble sided\b|\btwo sided\b/.test(normalize(p.original)))return {section:'garments',key:'reversible_windbreaker'};
     if(a.jacket&&/\b(?:windbreakers?|winbreaker|werindbreaker|cortavientos?|rompevientos?)\b/.test(normalize(p.original+' '+p.detail)))return {section:'garments',key:'windbreaker'};
     if(a.jacket)return {section:'garments',key:'jacket'};

@@ -50,11 +50,17 @@ async function load(overrides={}){
     assert.equal(core.priceOf({...polo,season,version:'Retro'},prices),40,season);
   }
   for(const garment of [
-    {category:'Abrigos',original:'Ferrari F1 jacket',expected:60},
+    {category:'Abrigos',original:'Ferrari F1 jacket',expected:65},
     {category:'Conjuntos',original:'Ferrari F1 jacket pants set',expected:75},
     {category:'Sudaderas',original:'Ferrari F1 cotton hoodie',expected:55},
     {category:'Sudaderas',original:'Ferrari F1 hoodie',expected:null}
   ])assert.equal(core.priceOf({...polo,...garment,sport:'F1'},prices),garment.expected);
+  for(const discipline of ['F1','MotoGP','NASCAR','MotorSport']){
+    const coat={id:'racing-coat',sport:'MotorSport',discipline,category:'Abrigos',original:'Racing jacket'};
+    assert.equal(core.priceOf(coat,prices),65,discipline);
+    assert.equal(core.linePrice(coat,{size:'M',patches:[]},prices).unit,65,discipline);
+  }
+  assert.equal(core.priceOf({id:'football-coat',sport:'Fútbol',category:'Abrigos',original:'Soccer jacket'},prices),60);
   const dated={...polo,season:'2022',id:'retro-2022'};const datedIndex=core.createIndex([dated]);
   const state={q:'',sport:'',category:'',team:'',audience:'',version:'Retro',season:'',favorites:false,sort:'new'};
   assert.equal(core.filterProducts([dated],state,prices,new Set(),datedIndex).length,1);
